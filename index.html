@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internships – Neon Edition</title>
+
+<style>
+
+/* ---------- NEON THEME COLORS ---------- */
+:root {
+  --bg: #04050a;
+  --card: #0b0f1c;
+  --accent: #00eaff;     /* Cyan neon */
+  --accent2: #b100ff;    /* Purple neon */
+  --glow: rgba(0, 238, 255, 0.7);
+  --muted: #a3b4c7;
+  --text: #e6faff;
+  --radius: 22px;
+}
+
+/* ---------- BODY ---------- */
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0f1320 0%, #03040a 100%);
+  font-family: "Inter", sans-serif;
+  padding: 50px 20px;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ---------- TITLE ---------- */
+.title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.title h1 {
+  font-size: 52px;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 30px var(--glow);
+  letter-spacing: 1px;
+}
+
+.title p {
+  color: var(--muted);
+  font-size: 20px;
+  margin-top: -10px;
+}
+
+/* ---------- GRID ---------- */
+.grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 30px;
+}
+
+/* ---------- NEON CARD ---------- */
+.card {
+  background: var(--card);
+  padding: 32px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(0,255,255,0.2);
+  box-shadow:
+      0 0 20px rgba(0,255,255,0.12),
+      0 0 45px rgba(177,0,255,0.15);
+  transition: 0.35s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+
+/* Hover effects */
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow:
+      0 0 25px rgba(0,255,255,0.55),
+      0 0 60px rgba(177,0,255,0.45);
+}
+
+/* Shine effect */
+.card::after {
+  content: "";
+  position: absolute;
+  top: -180%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255,255,255,0.08) 40%,
+      transparent 80%
+  );
+  transform: rotate(25deg);
+  transition: 0.5s;
+  opacity: 0;
+}
+
+.card:hover::after {
+  top: -20%;
+  opacity: 1;
+}
+
+/* Neon animated border */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  opacity: 0.25;
+}
+
+/* ---------- CARD TITLE ---------- */
+.card h2 {
+  margin-bottom: 18px;
+  font-size: 23px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* ---------- LIST ---------- */
+.card ul {
+  padding-left: 18px;
+}
+
+.card ul li {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- BUTTON ---------- */
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 24px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #ffffff;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 15px;
+  box-shadow: 0 0 22px rgba(0,255,255,0.4);
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-6px);
+  box-shadow:
+      0 0 30px rgba(0,255,255,0.65),
+      0 0 65px rgba(177,0,255,0.55);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 600px) {
+  .title h1 { font-size: 40px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">
+  <h1>Internships</h1>
+  <p>Choose the internship program that suits your skills</p>
+</div>
+
+<div class="grid">
+
+  <!-- CARD 1 -->
+  <div class="card">
+    <h2>Web Development Internship</h2>
+    <ul>
+      <li>Duration: 1 month / 2 months</li>
+      <li>Location: Virtual</li>
+      <li>Stipend: —</li>
+      <li>Start Date: 05/11/2023</li>
+    </ul>
+    <a href="#" class="btn">View Details</a>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card">
+    <h2>App Development Internship</h2>
+    <ul>
+      <li>Duration: 1 month / 2 months</li>
+      <li>Location: Virtual</li>
+      <li>Stipend: —</li>
+      <li>Start Date: 05/11/2023</li>
+    </ul>
+    <a href="#" class="btn">View Details</a>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="card">
+    <h2>Python Programming Internship</h2>
+    <ul>
+      <li>Duration: 1 month / 2 months</li>
+      <li>Location: Virtual</li>
+      <li>Stipend: —</li>
+      <li>Start Date: 05/11/2023</li>
+    </ul>
+    <a href="#" class="btn">View Details</a>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="card">
+    <h2>Java Programming Internship</h2>
+    <ul>
+      <li>Duration: 1 month / 2 months</li>
+      <li>Location: Virtual</li>
+      <li>Stipend: —</li>
+      <li>Start Date: 05/11/2023</li>
+    </ul>
+    <a href="#" class="btn">View Details</a>
+  </div>
+</div>
+</body>
+</html>
+
